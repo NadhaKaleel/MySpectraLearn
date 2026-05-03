@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a href="/dashboard" class="back-btn">← Back</a>
+
+<h1 style="text-align:center;">Emotions</h1>
+<p style="text-align:center;">Tap the image to hear the emotion 🔊</p>
+
+<div class="emotion-grid">
+
+    {% for emotion, image in emotions %}
+
+        <div class="emotion-card">
+
+            <h3>{{ emotion }}</h3>
+
+            <img 
+                src="{{ url_for('static', filename='images/' ~ image) }}"
+                alt="{{ emotion }}"
+                onclick="speakEmotion('{{ emotion }}')"
+                class="emotion-img"
+            >
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<script>
+function speakEmotion(text) {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.85;
+
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+{% endblock %}
